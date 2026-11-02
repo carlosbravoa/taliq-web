@@ -15,6 +15,7 @@ planes.html             Tabla comparativa completa + preguntas de precios
 candidatos.html         La experiencia de quien postula
 faq.html                Preguntas frecuentes
 privacidad.html         Política de privacidad
+terminos.html           Términos de uso del sitio (TALIQ SpA, RUT 78.530.863-8; el software está inscrito en el DDI con el N.º 2026-A-11827)
 success.html            Llegada tras enviar el formulario de demo (ver más abajo)
 404.html                Página de error (ver más abajo: es especial)
 assets/styles.css       Todos los estilos
