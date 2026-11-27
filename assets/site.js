@@ -140,13 +140,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         window.location.assign(next);
       }).catch(function (err) {
-        var msg = 'No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos a hola@taliq.cl.';
+        var msg = 'La solicitud no pudo enviarse. Se puede intentar de nuevo o escribir a hola@taliq.cl.';
         if (err && (err.message === 'disposable_email' || err.message === 'email_domain_no_mx')) {
-          msg = 'Ingresa un correo corporativo válido (no aceptamos correos temporales).';
+          msg = 'El correo debe ser corporativo y válido. Los correos temporales se rechazan.';
         } else if (err && err.message === 'invalid_email') {
-          msg = 'Revisa el formato del correo.';
+          msg = 'El formato del correo es incorrecto.';
         } else if (err && err.message === 'invalid_website') {
-          msg = 'Revisa la dirección del sitio web (por ejemplo, tuempresa.cl).';
+          msg = 'La dirección del sitio web es incorrecta (ejemplo: empresa.cl).';
         }
         errorBox.textContent = msg;
         if (window.console) console.error('Demo form error:', err);
@@ -251,3 +251,52 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
+/* Pestañas (planes.html): un panel visible por vez. Sin este script se ven todos
+   los paneles. Un enlace a #ats o #screener abre la pestaña correspondiente. */
+(function () {
+  function init() {
+    var list = document.querySelector('[role="tablist"]');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab, opts) {
+      opts = opts || {};
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (opts.focus) tab.focus();
+      if (opts.scroll) list.scrollIntoView({ block: 'start' });
+    }
+    function fromHash() {
+      var id = location.hash.slice(1);
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute('aria-controls') === id) return tabs[i];
+      }
+      return null;
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        select(tab);
+        if (history.replaceState) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+      });
+      tab.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], { focus: true });
+      });
+    });
+    var first = fromHash();
+    select(first || tabs[0], { scroll: !!first });
+    window.addEventListener('hashchange', function () {
+      var tab = fromHash();
+      if (tab) select(tab, { scroll: true });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

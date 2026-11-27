@@ -11,7 +11,7 @@ index.html              Portada
 porque-taliq.html       Por qué Taliq: el argumento del diferenciador
 como-funciona.html      Los seis pasos en detalle
 seguridad.html          Compliance, Ley 21.719, infraestructura
-planes.html             Tabla comparativa completa + preguntas de precios
+planes.html             Planes de Taliq ATS y Taliq Screener, tablas comparativas y preguntas de precios
 candidatos.html         La experiencia de quien postula
 faq.html                Preguntas frecuentes
 privacidad.html         Política de privacidad

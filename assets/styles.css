@@ -23,6 +23,11 @@
      se aclara para leerse como texto y ya no sirve de fondo para letra blanca. */
   --accent-deep:#0A7D6D;
   --warm:#D98A2B;
+  /* Color de Taliq Screener. --scr: fondos de botón y bordes; --scr-deep: fondos
+     con texto blanco; --scr-2: texto (en oscuro se aclara, como --accent-2). */
+  --scr:#C76A12;
+  --scr-2:#A85508;
+  --scr-deep:#A85508;
   --warm-2:#F6E8D2;
   --line:#E2DFD8;
   --line-2:#CFCBC2;
@@ -58,6 +63,7 @@
     --accent-2:#2FC2AB;   /* texto y enlaces: #0A7D6D no se lee sobre fondo oscuro */
     --accent-3:#0F2F2C;
     --warm:#E9A24A;
+    --scr-2:#E9A24A;
     --warm-2:#2E2415;
     --line:#24374A;
     --line-2:#34495C;
@@ -458,3 +464,50 @@ section{padding:clamp(56px,8vw,88px) 0}
 /* ---------- Flow de 5 pasos (página Candidatos) ---------- */
 .flow--5{grid-template-columns:repeat(5,1fr)}
 @media (max-width:620px){.flow--5{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Servicios (Taliq ATS / Taliq Screener) ---------- */
+.card--service{grid-template-rows:auto auto auto 1fr auto}
+.card--service .btn{justify-self:start}
+.card__pts{list-style:none;display:grid;gap:.45rem;margin:1rem 0 1.3rem;align-content:start}
+.card__pts li{display:grid;grid-template-columns:16px 1fr;gap:.5rem;font-size:.88rem;color:var(--text-2)}
+.card__pts svg{width:14px;height:14px;color:var(--accent);margin-top:4px}
+.card__pts li.is-no{opacity:.5}
+.card__pts li.is-no svg{color:var(--muted)}
+.card__price{font-size:.95rem;font-weight:640;color:var(--text);margin:.7rem 0 1.1rem}
+.fam{margin-bottom:1.5rem}
+.fam h2{font-size:1.32rem;letter-spacing:-.02em;margin-bottom:.3rem}
+.fam p{font-size:.95rem;color:var(--text-2);max-width:46rem}
+.plan__clp{font-size:.79rem;color:var(--muted);margin-top:.15rem}
+.infobox p+h3{margin-top:1.3rem}
+.faq__a a{color:var(--accent-2);text-decoration:underline}
+
+.flow-note a,.infobox a{color:var(--accent-2);text-decoration:underline}
+.plans+.cmp-wrap{margin-top:1.6rem}
+.plan .btn{white-space:normal}
+
+/* ---------- Pestañas (planes por servicio) ---------- */
+.tabs{display:none;gap:.3rem;padding:.3rem;width:max-content;max-width:100%;margin:0 auto 2.2rem;background:var(--surface);border:1px solid var(--line);border-radius:99px;scroll-margin-top:90px}
+.js .tabs{display:flex}
+.tab{font-family:inherit;font-size:.94rem;font-weight:620;padding:.6rem 1.4rem;border:0;border-radius:99px;background:transparent;color:var(--text-2);cursor:pointer;transition:background .18s ease,color .18s ease}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--accent-deep);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabpanel[hidden]{display:none}
+.tabpanel+.tabpanel{margin-top:3.2rem}
+.tabpanel{scroll-margin-top:170px}
+
+/* ---------- Color por producto ----------
+   Taliq ATS usa el verde de la marca. Dentro de .is-screener las variables de
+   acento se redefinen con el color de Taliq Screener, así que botones, íconos,
+   viñetas, plan destacado y pestaña lo toman sin reglas propias. */
+.is-screener{--accent:var(--scr);--accent-2:var(--scr-2);--accent-3:var(--warm-2);--accent-deep:var(--scr-deep)}
+.is-screener .plan--featured{box-shadow:0 6px 20px rgba(199,106,18,.13)}
+.is-screener .cmp td.is-featured{background:rgba(199,106,18,.06)}
+.is-screener .cmp tbody tr:hover td.is-featured{background:rgba(199,106,18,.1)}
+.card--service{border-top:3px solid var(--accent)}
+.infobox.is-screener{border-left:3px solid var(--accent)}
+.hero h1 em.p-ats,.hero h1 em.p-scr{background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.hero h1 em.p-ats,.hero h1 em.p-scr{white-space:nowrap}
+.hero h1 em.p-ats{color:var(--accent)}
+.hero h1 em.p-scr{color:var(--scr)}
+@media (prefers-color-scheme:dark){.hero h1 em.p-scr{color:var(--scr-2)}}

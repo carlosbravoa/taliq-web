@@ -48,7 +48,7 @@
         <a href="blog/">Blog</a>
       </nav>
       <div class="header-actions">
-        <button class="btn btn--primary" data-demo>Agenda una demo</button>
+        <button class="btn btn--primary" data-demo>Solicitar una demo</button>
         <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -124,7 +124,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><span class="brand__mark">T</span>Taliq</a>
-        <p class="footer-tag">Software de selección (ATS) con IA que te acompaña en todo el proceso: desde la creación de la oferta hasta encontrar al candidato correcto, sin burocracia y con las mismas reglas para todos. Tus candidatos están acompañados y protegidos en cada paso.</p>
+        <p class="footer-tag">Taliq ofrece dos servicios de selección de personal con IA: Taliq ATS, para gestionar el proceso de selección completo, y Taliq Screener, para evaluar candidatos junto al ATS que la organización ya usa.</p>
       </div>
       <div>
         <h4>Producto</h4>
@@ -163,25 +163,25 @@
 <div class="modal-overlay" id="modal-demo" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
     <button class="modal__close" aria-label="Cerrar">&times;</button>
-    <h2 id="modal-title">Conoce Taliq en 30 minutos</h2>
-    <p class="modal__sub">Completa tus datos y te contactamos en menos de 24 horas hábiles.</p>
+    <h2 id="modal-title">Solicitud de demo de Taliq</h2>
+    <p class="modal__sub">La demo dura 30 minutos. Taliq responde las solicitudes en menos de 24 horas hábiles.</p>
     <form id="form-demo" novalidate>
       <div class="hp" aria-hidden="true"><label for="website">Sitio web de la empresa *</label><input type="text" id="website" name="website" placeholder="https://www.tuempresa.cl" tabindex="-1" autocomplete="off" data-required="true"></div>
       <div class="field-row">
         <div class="field"><label for="nombre">Nombre completo</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required></div>
+          <input type="text" id="nombre" name="nombre" placeholder="Nombre y apellido" required></div>
         <div class="field"><label for="empresa">Empresa</label>
-          <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" required></div>
+          <input type="text" id="empresa" name="empresa" placeholder="Nombre de la empresa" required></div>
       </div>
       <div class="field-row">
         <div class="field"><label for="email">Correo corporativo</label>
-          <input type="email" id="email" name="email" placeholder="tu@empresa.cl" required></div>
+          <input type="email" id="email" name="email" placeholder="nombre@empresa.cl" required></div>
         <div class="field"><label for="sitio_web">Sitio web</label>
-          <input type="text" id="sitio_web" name="sitio_web" placeholder="tuempresa.cl" inputmode="url" autocomplete="url" pattern="\s*(https?://)?[^\s\/]+\.[^\s]+\s*" title="Ingresa la dirección del sitio de tu empresa, por ejemplo tuempresa.cl" required></div>
+          <input type="text" id="sitio_web" name="sitio_web" placeholder="empresa.cl" inputmode="url" autocomplete="url" pattern="\s*(https?://)?[^\s\/]+\.[^\s]+\s*" title="Dirección del sitio web de la empresa, por ejemplo empresa.cl" required></div>
       </div>
       <div class="field-row">
         <div class="field"><label for="cargo">Cargo</label>
-          <input type="text" id="cargo" name="cargo" placeholder="Tu cargo" required></div>
+          <input type="text" id="cargo" name="cargo" placeholder="Cargo en la empresa" required></div>
         <div class="field"><label for="pais">País</label>
           <select id="pais" name="pais" required>
             <option value="" disabled selected>Selecciona</option>
@@ -189,7 +189,7 @@
             <option>México</option><option>Perú</option><option>Otro</option>
           </select></div>
       </div>
-      <div class="field"><label for="volumen">¿Cuántas personas contratan por mes?</label>
+      <div class="field"><label for="volumen">Contrataciones por mes</label>
         <select id="volumen" name="volumen" required>
           <option value="" disabled selected>Selecciona</option>
           <option>1 a 5</option><option>5 a 20</option><option>20 a 50</option><option>Más de 50</option>
@@ -198,15 +198,15 @@
         <input type="checkbox" id="privacidad" name="privacidad" required>
         <label for="privacidad">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a></label>
       </div>
-      <button type="submit" class="btn btn--primary">Quiero mi demo</button>
+      <button type="submit" class="btn btn--primary">Enviar solicitud</button>
     </form>
   </div>
 </div>
 <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
   <div class="cookie-banner__inner">
     <div class="cookie-banner__text">
-      <strong id="cookie-title">Este sitio no usa cookies de rastreo.</strong>
-      <p>Solo guardamos en tu navegador tu preferencia sobre este aviso y, mientras la pestaña esté abierta, la campaña por la que llegaste, si vienes de una. Si más adelante incorporamos analítica, se activará únicamente si la aceptas. <a href="privacidad.html#cookies">Más información</a>.</p>
+      <strong id="cookie-title">Almacenamiento de datos en el navegador</strong>
+      <p>Este sitio guarda dos datos en el navegador: la preferencia sobre este aviso y, mientras la pestaña esté abierta, la campaña de origen de la visita, si existe. El sitio funciona sin cookies de rastreo. Si en el futuro se incorpora analítica, se activará solo con la aceptación del visitante. <a href="privacidad.html#cookies">Más información</a>.</p>
     </div>
     <div class="cookie-banner__actions">
       <button type="button" class="btn btn--ghost" data-consent="essential">Solo esenciales</button>
